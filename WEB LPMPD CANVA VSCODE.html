@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="id" class="h-full scroll-smooth">
+ <head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LPMPD FEB Unsoed - Pusat Pengembangan Manajemen &amp; Perkantoran Digital</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .app-wrapper { height: 100%; overflow-y: auto; overflow-x: hidden; }
+    * { font-family: 'Poppins', sans-serif; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    
+    :root {
+      --navy: #183A69;
+      --orange: #DA823B;
+      --blue-med: #2A5C99;
+      --gray-bg: #F8FAFC;
+    }
+
+    section { position: relative; border-top: 1px solid #e2e8f0; }
+    .section-connector { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 100px; height: 4px; background-color: var(--orange); border-radius: 2px; }
+
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fadeInUp { animation: fadeInUp 0.7s ease-out forwards; }
+    .delay-100 { animation-delay: 0.1s; opacity: 0; }
+    .delay-200 { animation-delay: 0.2s; opacity: 0; }
+
+    @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+    .running-text { animation: marquee 20s linear infinite; white-space: nowrap; }
+    .running-text:hover { animation-play-state: paused; }
+    
+    .hero-pattern { background-image: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.05"><path d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2v-4h4v-2H6z"/></g></g></svg>'); }
+
+    .card-premium { transition: all 0.3s ease; border: 1px solid #e2e8f0; background: white; }
+    .card-premium:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(24, 58, 105, 0.08); border-color: rgba(218, 130, 59, 0.3); }
+    
+    .img-editable { object-fit: cover; object-position: center; background-color: #f1f5f9; }
+
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary i { transform: rotate(180deg); color: var(--orange); }
+
+    .silhouette-card { background: linear-gradient(135deg, #e2e8f0, #f1f5f9); border: 2px dashed #cbd5e1; }
+    .silhouette-card:hover { border-color: var(--orange); background: linear-gradient(135deg, #fef3e2, #fff7ed); }
+
+    /* Mobile menu */
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .mobile-menu.open { max-height: 500px; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-white text-gray-800 antialiased">
+  <div class="app-wrapper w-full">
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 lg:h-20">
+      <div class="flex items-center gap-3 cursor-pointer">
+       <div class="w-10 h-10 rounded-xl bg-[#183A69] flex items-center justify-center text-white font-bold text-sm shadow-inner overflow-hidden"><img src="./img/logo-lpmpd.png" alt="LP" class="w-full h-full object-contain img-editable">
+       </div>
+       <div class="hidden sm:block">
+        <p class="text-sm font-extrabold text-[#183A69] tracking-tight">LPMPD</p>
+        <p class="text-xs text-gray-500">FEB Unsoed</p>
+       </div>
+      </div>
+      <div class="hidden lg:flex items-center gap-6"><a href="#home" class="text-sm text-gray-700 font-medium hover:text-[#DA823B] transition">Home</a> <a href="#tentang" class="text-sm text-gray-700 font-medium hover:text-[#DA823B] transition">Profil</a> <a href="#pengurus" class="text-sm text-gray-700 font-medium hover:text-[#DA823B] transition">Struktur</a> <a href="#program" class="text-sm text-gray-700 font-medium hover:text-[#DA823B] transition">Proker</a> <a href="#kegiatan-lain" class="text-sm text-gray-700 font-medium hover:text-[#DA823B] transition">Kegiatan Lain</a> <a href="#fasilitas" class="text-sm text-gray-700 font-medium hover:text-[#DA823B] transition">Fasilitas</a> <a href="#galeri" class="text-sm text-gray-700 font-medium hover:text-[#DA823B] transition">Galeri</a> <a href="#faq" class="text-sm text-gray-700 font-medium hover:text-[#DA823B] transition">FAQ</a> <a href="#kontak" class="px-5 py-2.5 bg-[#183A69] hover:bg-[#2A5C99] text-white text-sm font-semibold rounded-lg transition shadow flex items-center gap-2"> <i data-lucide="phone" class="w-4 h-4"></i>Kontak </a>
+      </div><button id="mobile-menu-btn" class="lg:hidden text-gray-800 p-2 hover:bg-gray-100 rounded-lg transition"> <i data-lucide="menu" class="w-6 h-6"></i> </button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="mobile-menu lg:hidden border-t border-gray-100">
+      <div class="py-4 space-y-2"><a href="#home" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">Home</a> <a href="#tentang" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">Profil</a> <a href="#pengurus" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">Struktur</a> <a href="#program" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">Proker</a> <a href="#kegiatan-lain" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">Kegiatan Lain</a> <a href="#fasilitas" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">Fasilitas</a> <a href="#galeri" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">Galeri</a> <a href="#faq" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">FAQ</a> <a href="#kontak" class="block px-4 py-2 text-sm text-[#183A69] font-semibold hover:bg-blue-50 rounded-lg">Kontak</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- HERO SECTION -->
+   <section id="home" class="relative min-h-screen flex flex-col items-center justify-center pt-20 bg-[#183A69] overflow-hidden hero-pattern">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#183A69] via-[#183A69]/95 to-[#DA823B]/20"></div>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center"><!-- Logos -->
+     <div class="flex items-center justify-center gap-6 sm:gap-10 mb-10 animate-fadeInUp">
+      
+      <div class="w-20 h-20 sm:w-24 sm:h-24 bg-white/10 rounded-2xl p-2 backdrop-blur-sm border border-white/20 flex items-center justify-center"><img src="./img/logo-lpmpd.png" alt="Logo LPMPD" class="w-full h-full object-contain img-editable">
+     </div>
+     </div>
+     <div class="animate-fadeInUp delay-100">
+      <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-[#FF8C42] font-semibold tracking-wide mb-8 leading-tight tracking-tight drop-shadow-sm" id="hero-title">LABORATORIUM PENGEMBANGAN<br>
+       MANAJEMEN DAN PERKANTORAN DIGITAL</h1>
+      <p class="text-lg sm:text-xl text-blue-100/90 mb-16 font-medium">Fakultas Ekonomi dan Bisnis Universitas Jenderal Soedirman</p>
+     </div><!-- Running Text -->
+     <div class="animate-fadeInUp delay-200 mb-10 overflow-hidden bg-white/10 backdrop-blur-sm rounded-full py-2.5 px-4 border border-white/20 max-w-3xl mx-auto"><a href="#aslab" class="running-text inline-block text-sm text-yellow-200 font-medium" id="running-text-el"> 📢 Info Terbaru: Pendaftaran Asisten Laboratorium LPMPD 2026/2027 Segera Dibuka! Klik di sini untuk info detail 📢 </a>
+     </div><!-- Status Badge -->
+     <div class="animate-fadeInUp delay-200 mb-10 inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm px-5 py-3 rounded-xl border border-white/20"><i data-lucide="check-circle" class="w-8 h-8 text-green-400 bg-green-900/30 p-1.5 rounded-lg"></i>
+      <div class="text-left">
+       <p class="text-xs text-blue-200">LPMPD</p>
+       <p class="text-sm font-bold text-white">Pusat Kolaborasi &amp; Inovasi Digital</p>
+      </div>
+     </div><!-- CTA Buttons -->
+     <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fadeInUp delay-200"><a href="#program" class="px-8 py-3.5 bg-[#DA823B] hover:bg-orange-500 text-white rounded-lg font-semibold text-md transition shadow-lg flex items-center justify-center gap-2 transform hover:scale-105"> Lihat Program Kerja <i data-lucide="arrow-right" class="w-5 h-5"></i> </a> <a href="#tentang" class="px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm border border-white/20 rounded-lg font-semibold text-md transition flex items-center justify-center gap-2"> Jelajahi Profil </a>
+     </div>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 h-16 bg-white" style="clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 100%);"></div>
+   </section><!-- PROFIL SECTION -->
+   <section id="tentang" class="py-24 bg-white relative">
+    <div class="section-connector"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="relative group">
+       <div class="absolute inset-0 bg-[#DA823B] rounded-2xl rotate-3 group-hover:rotate-1 transition-transform"></div><img src="./img/tentang-lab.jpg" alt="Suasana Laboratorium LPMPD" class="relative rounded-2xl shadow-xl img-editable aspect-[4/3] w-full">
+       <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-lg text-[#183A69] shadow flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#DA823B]"></i> <span class="text-xs font-semibold">Lab Terpadu FEB Lt.4</span>
+       </div>
+      </div>
+      <div><span class="text-[#DA823B] font-semibold text-sm uppercase tracking-widest flex items-center gap-2"> <span class="w-8 h-px bg-[#DA823B]"></span>Profil Organisasi </span>
+       <h2 class="font-display text-4xl lg:text-4xl font-bold text-[#183A69] mt-4 mb-8 leading-tight">Tentang LPMPD</h2>
+       <div class="space-y-6 text-gray-700 text-base text-justify leading-relaxed">
+        <p>Laboratorium Pengembangan Manajemen dan Perkantoran Digital (LPMPD) merupakan gabungan laboratorium Manajemen dan Perkantoran yang kini berfokus pada keilmuan manajemen dan administrasi perkantoran di era digital.</p>
+        <p class="border-l-4 border-blue-100 pl-6 py-2 bg-gray-50 rounded-r-lg font-medium text-[#183A69]">LPMPD merupakan laboratorium yang mendukung kegiatan pembelajaran di bidang manajemen dan administrasi perkantoran digital.</p>
+        <p>Di antaranya: kegiatan perkuliahan reguler, kegiatan praktikum mata kuliah, pelatihan hardskill &amp; softskill, sertifikasi kompetensi, dan mendukung pemanfaatan teknologi digital dalam proses pengembangan keterampilan mahasiswa.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- STRUKTUR ORGANISASI -->
+   <section id="pengurus" class="py-24 bg-gray-50 relative">
+    <div class="section-connector"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-20"><span class="text-[#DA823B] font-semibold text-sm uppercase tracking-widest">Struktur Organisasi</span>
+      <h2 class="font-display text-4xl font-bold text-[#183A69] mt-3 mb-5">Laboratorium PMPD</h2>
+      <p class="text-gray-600 text-lg max-w-2xl mx-auto">Berkenalan dengan tim yang mendukung berbagai kegiatan dan layanan di LPMPD.</p>
+     </div><!-- Ketua Lab -->
+     <div class="text-center mb-20">
+      <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-10 inline-block border-b-2 border-orange-200 pb-2">Ketua Laboratorium</h3>
+      <div class="max-w-sm mx-auto">
+       <div class="card-premium rounded-2xl p-8 text-center shadow-lg border-t-4 border-t-[#2A5C99]" style="background: linear-gradient(to bottom, #f0f7ff, white);">
+        <div class="w-36 h-36 rounded-full bg-gradient-to-br from-blue-100 to-orange-50 mx-auto mb-6 flex items-center justify-center border-4 border-white shadow-md overflow-hidden"><img src="./img/kepala-lab.png" alt="Fitri Amalinda Harahap, S.E., M.M." class="w-full h-full img-editable object-cover">
+        </div>
+        <h4 class="font-bold text-[#183A69] text-xl mb-1.5">Fitri Amalinda Harahap, S.E., M.M.</h4>
+        <p class="text-[#DA823B] font-semibold text-sm">Ketua Laboratorium</p>
+       </div>
+      </div>
+     </div><!-- Dosen Pengurus -->
+     <div>
+      <h3 class="text-center text-xs font-bold text-gray-500 uppercase tracking-widest mb-12">Dosen Pengurus</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+       <div class="card-premium rounded-xl p-5 text-center flex flex-col items-center" style="background: linear-gradient(to bottom, #fefbf6, white);">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-orange-50 to-blue-50 mb-5 border-2 border-white shadow overflow-hidden"><img src="./img/dosen1.png" alt="Bambang Triyono" class="w-full h-full img-editable">
+        </div>
+        <p class="font-semibold text-[#183A69] text-sm leading-snug mb-1 min-h-[40px] flex items-center">Bambang Triyono, S.Pd., M.Pd.</p>
+        <p class="text-xs text-[#DA823B] font-medium mt-auto">Dosen Pengurus</p>
+       </div>
+       <div class="card-premium rounded-xl p-5 text-center flex flex-col items-center" style="background: linear-gradient(to bottom, #fefbf6, white);">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-orange-50 to-blue-50 mb-5 border-2 border-white shadow overflow-hidden"><img src="./img/dosen2.png" alt="Dwi Astarani Aslindar" class="w-full h-full img-editable">
+        </div>
+        <p class="font-semibold text-[#183A69] text-sm leading-snug mb-1 min-h-[40px] flex items-center">Dwi Astarani Aslindar, M.Pd.</p>
+        <p class="text-xs text-[#DA823B] font-medium mt-auto">Dosen Pengurus</p>
+       </div>
+       <div class="card-premium rounded-xl p-5 text-center flex flex-col items-center" style="background: linear-gradient(to bottom, #fefbf6, white);">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-orange-50 to-blue-50 mb-5 border-2 border-white shadow overflow-hidden"><img src="./img/dosen3.png" alt="Asmi Ayuning Hidayah" class="w-full h-full img-editable">
+        </div>
+        <p class="font-semibold text-[#183A69] text-sm leading-snug mb-1 min-h-[40px] flex items-center">Asmi Ayuning Hidayah, S.E., M.Si.</p>
+        <p class="text-xs text-[#DA823B] font-medium mt-auto">Dosen Pengurus</p>
+       </div>
+       <div class="card-premium rounded-xl p-5 text-center flex flex-col items-center" style="background: linear-gradient(to bottom, #fefbf6, white);">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-orange-50 to-blue-50 mb-5 border-2 border-white shadow overflow-hidden"><img src="./img/dosen4.png" alt="Filda Khoirun Nikmah" class="w-full h-full img-editable">
+        </div>
+        <p class="font-semibold text-[#183A69] text-sm leading-snug mb-1 min-h-[40px] flex items-center">Filda Khoirun Nikmah, S.E., MBA.</p>
+        <p class="text-xs text-[#DA823B] font-medium mt-auto">Dosen Pengurus</p>
+       </div>
+       <div class="card-premium rounded-xl p-5 text-center flex flex-col items-center" style="background: linear-gradient(to bottom, #fefbf6, white);">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-orange-50 to-blue-50 mb-5 border-2 border-white shadow overflow-hidden"><img src="./img/dosen5.png" alt="Telma Anis Safitri" class="w-full h-full img-editable">
+        </div>
+        <p class="font-semibold text-[#183A69] text-sm leading-snug mb-1 min-h-[40px] flex items-center">Telma Anis Safitri, S.T., M.M.</p>
+        <p class="text-xs text-[#DA823B] font-medium mt-auto">Dosen Pengurus</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ASISTEN LABORATORIUM & RECRUITMENT -->
+   <section id="aslab" class="py-24 bg-white relative">
+    <div class="section-connector"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="text-[#DA823B] font-semibold text-sm uppercase tracking-widest">Tim Teknis</span>
+      <h2 class="font-display text-4xl font-bold text-[#183A69] mt-3">Asisten Laboratorium</h2>
+     </div><!-- Aslab Aktif 2025/2026 -->
+     <div class="mb-16">
+      <h3 class="text-center text-lg font-semibold text-[#183A69] mb-10">Periode Aktif 2025/2026</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 justify-center">
+       <div class="card-premium rounded-xl p-6 text-center border-t-4 border-t-[#2A5C99]" style="background: linear-gradient(to bottom, #f0f7ff, white);">
+        <div class="w-28 h-28 rounded-full bg-gradient-to-br from-blue-50 to-orange-50 mx-auto mb-5 border-4 border-white shadow-inner overflow-hidden"><img src="./img/aslab1.png" alt="Izzati Maulani" class="w-full h-full img-editable">
+        </div>
+        <p class="font-semibold text-[#183A69] text-base mb-1">Izzati Maulani</p>
+        <p class="text-xs text-[#DA823B] font-medium bg-orange-50 px-3 py-1 rounded-full inline-block">Aslab PMPD</p>
+       </div>
+       <div class="card-premium rounded-xl p-6 text-center border-t-4 border-t-[#2A5C99]" style="background: linear-gradient(to bottom, #f0f7ff, white);">
+        <div class="w-28 h-28 rounded-full bg-gradient-to-br from-blue-50 to-orange-50 mx-auto mb-5 border-4 border-white shadow-inner overflow-hidden"><img src="./img/aslab2.png" alt="Fadia Putri Anggarani" class="w-full h-full img-editable">
+        </div>
+        <p class="font-semibold text-[#183A69] text-base mb-1">Fadia Putri Anggarani</p>
+        <p class="text-xs text-[#DA823B] font-medium bg-orange-50 px-3 py-1 rounded-full inline-block">Aslab PMPD</p>
+       </div>
+       <div class="card-premium rounded-xl p-6 text-center border-t-4 border-t-[#2A5C99]" style="background: linear-gradient(to bottom, #f0f7ff, white);">
+        <div class="w-28 h-28 rounded-full bg-gradient-to-br from-blue-50 to-orange-50 mx-auto mb-5 border-4 border-white shadow-inner overflow-hidden"><img src="./img/aslab3.png" alt="Ajeng Zahra Nurzahlita" class="w-full h-full img-editable">
+        </div>
+        <p class="font-semibold text-[#183A69] text-base mb-1">Ajeng Zahra Nurzahlita</p>
+        <p class="text-xs text-[#DA823B] font-medium bg-orange-50 px-3 py-1 rounded-full inline-block">Aslab PMPD</p>
+       </div>
+       <div class="card-premium rounded-xl p-6 text-center border-t-4 border-t-[#2A5C99]" style="background: linear-gradient(to bottom, #f0f7ff, white);">
+        <div class="w-28 h-28 rounded-full bg-gradient-to-br from-blue-50 to-orange-50 mx-auto mb-5 border-4 border-white shadow-inner overflow-hidden"><img src="./img/aslab4.png" alt="Ananda Putri Cahyani" class="w-full h-full img-editable">
+        </div>
+        <p class="font-semibold text-[#183A69] text-base mb-1">Ananda Putri Cahyani</p>
+        <p class="text-xs text-[#DA823B] font-medium bg-orange-50 px-3 py-1 rounded-full inline-block">Aslab PMPD</p>
+       </div>
+      </div>
+     </div><!-- Who's Next Teaser -->
+     <div class="mb-16">
+      <h3 class="text-center text-lg font-semibold text-[#183A69] mb-3">Periode 2026/2027</h3>
+      <p class="text-center text-gray-500 text-sm mb-10">Siap menjadi bagian dari LPMPD?</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+       <div class="silhouette-card rounded-xl p-5 text-center flex flex-col items-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-gray-200 mb-3 flex items-center justify-center"><i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
+        </div>
+        <p class="text-2xl font-bold text-gray-400">?</p>
+       </div>
+      </div>
+     </div><!-- Recruitment CTA -->
+     <div class="bg-[#183A69] rounded-3xl p-8 md:p-12 text-white shadow-xl flex flex-col md:flex-row items-center gap-10 hero-pattern border border-white/10">
+      <div class="flex-shrink-0 w-full md:w-1/3">
+       <div class="bg-white p-3 rounded-2xl shadow-lg transform -rotate-3"><img src="./img/poster-oprec.jpg" alt="Poster Open Recruitment Aslab" class="w-full rounded-xl img-editable aspect-[3/4]">
+       </div>
+      </div>
+      <div class="flex-grow text-center md:text-left"><span class="inline-block px-4 py-1.5 bg-[#DA823B] rounded-full text-xs font-semibold mb-4">Recruitment</span>
+       <h4 class="font-display text-3xl font-bold mb-4 leading-tight">Yuk! Berkembang, dan Berkontribusi</h4>
+       <p class="text-blue-100 mb-8 max-w-xl mx-auto md:mx-0">Jadilah bagian dari The Next Asisten Laboratorium Periode 2026/2027. Yuk! kembangkan pontensi diri, mari berkolaborasi, dan berkontribusi melalui berbagai kegiatan LPMPD!</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"><a href="https://bit.ly/AslabPMPD2026-2027" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-white text-[#183A69] rounded-lg font-semibold text-sm transition flex items-center justify-center gap-2 hover:bg-orange-100"> <i data-lucide="external-link" class="w-4 h-4"></i> Daftar via Google Form </a> <a href="#faq-aslab" class="px-6 py-3 bg-white/10 border border-white/20 rounded-lg font-semibold text-sm transition flex items-center justify-center gap-2 hover:bg-white/20"> <i data-lucide="help-circle" class="w-4 h-4"></i> Lihat Benefit &amp; FAQ </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- PROGRAM KERJA -->
+   <section id="program" class="py-24 bg-gray-50 relative">
+    <div class="section-connector"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="text-[#DA823B] font-semibold text-sm uppercase tracking-widest">Aktivitas &amp; Agenda</span>
+      <h2 class="font-display text-4xl font-bold text-[#183A69] mt-3">Program Kerja Unggulan Lab PMPD</h2>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8">
+      <div class="card-premium rounded-2xl overflow-hidden flex flex-col sm:flex-row shadow-sm">
+       <div class="sm:w-2/5 flex-shrink-0 h-48 sm:h-auto"><img src="./img/proker-aw1.jpg" alt="Academic Writing 1" class="w-full h-full img-editable">
+       </div>
+       <div class="p-6 flex flex-col justify-between">
+        <div><span class="text-xs font-bold text-[#DA823B] bg-orange-50 px-2 py-0.5 rounded">Workshop</span>
+         <h4 class="text-xl font-bold text-[#183A69] mt-2 mb-2">Academic Writing: Optimalisasi Penulisan Skripsi dengan AI</h4>
+         <p class="text-sm text-gray-600 leading-relaxed mb-4">Pelatihan yang membahas SOP tugas akhir, pemanfaatan Artificial Intelligence (AI) dalam penyusunan skripsi, serta diskusi tren riset terkini bersama pakar bidang konsentrasi.</p>
+        </div>
+        <p class="text-xs text-gray-500 font-medium flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-[#DA823B]"></i> Semester Gasal</p>
+       </div>
+      </div>
+      <div class="card-premium rounded-2xl overflow-hidden flex flex-col sm:flex-row shadow-sm">
+       <div class="sm:w-2/5 flex-shrink-0 h-48 sm:h-auto"><img src="./img/proker-aw2.jpg" alt="Academic Writing 2" class="w-full h-full img-editable">
+       </div>
+       <div class="p-6 flex flex-col justify-between">
+        <div><span class="text-xs font-bold text-[#DA823B] bg-orange-50 px-2 py-0.5 rounded">Pelatihan</span>
+         <h4 class="text-xl font-bold text-[#183A69] mt-2 mb-2">Academic Writing: Manajemen Referensi &amp; Teknik Parafrasa</h4>
+         <p class="text-sm text-gray-600 leading-relaxed mb-4">Pelatihan akademik berfokus pada penggunaan Mendeley untuk pengelolaan referensi dan penerapan teknik parafrasa yang tepat sesuai kaidah ilmiah dan etika akademik.</p>
+        </div>
+        <p class="text-xs text-gray-500 font-medium flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-[#DA823B]"></i> Semester Genap</p>
+       </div>
+      </div>
+      <div class="card-premium rounded-2xl overflow-hidden flex flex-col sm:flex-row shadow-sm">
+       <div class="sm:w-2/5 flex-shrink-0 h-48 sm:h-auto"><img src="./img/proker-eksis.jpg" alt="Lomba EKSIS" class="w-full h-full img-editable">
+       </div>
+       <div class="p-6 flex flex-col justify-between">
+        <div><span class="text-xs font-bold text-[#DA823B] bg-orange-50 px-2 py-0.5 rounded">Kompetisi</span>
+         <h4 class="text-xl font-bold text-[#183A69] mt-2 mb-2">EKSIS (Esai Kreatif Soedirman Inovasi Ekonomi dan Bisnis)</h4>
+         <p class="text-sm text-gray-600 leading-relaxed mb-4">Kompetisi esai mahasiswa yang mendorong lahirnya gagasan inovatif terkait ekonomi digital dan transformasi teknologi melalui tahapan seleksi karya, presentasi finalis, serta penjurian oleh akademisi dan praktisi.</p>
+        </div>
+        <p class="text-xs text-gray-500 font-medium flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-[#DA823B]"></i> Tahunan</p>
+       </div>
+      </div>
+      <div class="card-premium rounded-2xl overflow-hidden flex flex-col sm:flex-row shadow-sm">
+       <div class="sm:w-2/5 flex-shrink-0 h-48 sm:h-auto"><img src="./img/proker-tm.jpg" alt="Table Manner Class" class="w-full h-full img-editable">
+       </div>
+       <div class="p-6 flex flex-col justify-between">
+        <div><span class="text-xs font-bold text-[#DA823B] bg-orange-50 px-2 py-0.5 rounded">Softskill</span>
+         <h4 class="text-xl font-bold text-[#183A69] mt-2 mb-2">Table Manner Class</h4>
+         <p class="text-sm text-gray-600 leading-relaxed mb-4">Program pengembangan soft skills: etika makan formal, table setting, penggunaan alat makan profesional, serta praktik langsung di lingkungan hotel untuk kesiapan dunia kerja.</p>
+        </div>
+        <p class="text-xs text-gray-500 font-medium flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-[#DA823B]"></i> Tahunan</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- KEGIATAN LAIN (formerly Sertifikasi) -->
+   <section id="kegiatan-lain" class="py-24 bg-white relative">
+    <div class="section-connector"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="text-[#DA823B] font-semibold text-sm uppercase tracking-widest">Upcoming Programs</span>
+      <h2 class="font-display text-4xl font-bold text-[#183A69] mt-3 mb-6">Kegiatan Lain &amp; Sertifikasi</h2>
+      <p class="text-gray-600 text-lg max-w-3xl mx-auto">Berbagai program sertifikasi kompetensi dan program pengembangan diri yang dirancang untuk mendukung peningkatan kemampuan akademik maupun profesional.</p>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      <div class="card-premium p-6 rounded-xl text-center border-t-4 border-t-[#183A69]"><i data-lucide="mouse-pointer-click" class="w-10 h-10 text-[#DA823B] mx-auto mb-4"></i>
+       <h4 class="font-bold text-[#183A69] text-lg mb-2">❓ What's Next?</h4>
+       <p class="text-sm text-gray-600">Nantikan berbagai program dan kegiatan menarik yang akan segera diumumkan.</p>
+      </div>
+      <div class="card-premium p-6 rounded-xl text-center border-t-4 border-t-[#183A69]"><i data-lucide="monitor-dot" class="w-10 h-10 text-[#DA823B] mx-auto mb-4"></i>
+       <h4 class="font-bold text-[#183A69] text-lg mb-2">❓ Program Baru</h4>
+       <p class="text-sm text-gray-600">Untuk mendukung pengembangan kompetensi yang relevan dengan kebutuhan masa kini.</p>
+      </div>
+      <div class="card-premium p-6 rounded-xl text-center border-t-4 border-t-[#183A69]"><i data-lucide="landmark" class="w-10 h-10 text-[#DA823B] mx-auto mb-4"></i>
+       <h4 class="font-bold text-[#183A69] text-lg mb-2"> ❓ Coming Soon</h4>
+       <p class="text-sm text-gray-600">Peluang baru untuk meningkatkan keterampilan dan menambah pengalaman.</p>
+      </div>
+      <div class="card-premium p-6 rounded-xl text-center border-t-4 border-t-[#183A69]"><i data-lucide="briefcase" class="w-10 h-10 text-[#DA823B] mx-auto mb-4"></i>
+       <h4 class="font-bold text-[#183A69] text-lg mb-2">❓ Stay Tuned</h4>
+       <p class="text-sm text-gray-600">Informasi lebih lanjut akan segera hadir.</p>
+      </div>
+     </div>
+     <div class="bg-gradient-to-r from-blue-50 to-orange-50 rounded-2xl p-8 text-center border border-blue-100"><i data-lucide="rocket" class="w-10 h-10 text-[#DA823B] mx-auto mb-4"></i>
+      <p class="text-[#183A69] font-medium text-lg max-w-3xl mx-auto leading-relaxed">Lab PMPD terus menghadirkan berbagai program inovatif yang selaras dengan perkembangan teknologi dan transformasi digital untuk mendukung pengembangan kompetensi, kreativitas, serta kemampuan mahasiswa dalam menghadapi berbagai tantangan di lingkungan akademik maupun profesional.</p>
+     </div>
+    </div>
+   </section><!-- FASILITAS -->
+   <section id="fasilitas" class="py-24 bg-gray-50 relative border-t border-gray-100">
+    <div class="section-connector"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="text-[#DA823B] font-semibold text-sm uppercase tracking-widest">Sarana Prasarana</span>
+      <h2 class="font-display text-4xl font-bold text-[#183A69] mt-3 mb-6">Fasilitas LPMPD</h2>
+      <p class="text-gray-600 text-lg max-w-3xl mx-auto">LPMPD memiliki satu ruangan utama yang didesain secara ergonomis dan disekat menjadi <strong>4 area fungsional</strong> untuk mendukung produktivitas.</p>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      <div class="card-premium bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col"><img src="./img/ruang-kelas.jpg" alt="Ruang Kelas Perkuliahan Reguler" class="w-full h-40 img-editable">
+       <div class="p-6 flex-grow flex flex-col">
+        <div class="flex items-center gap-2 mb-3"><span class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center"><i data-lucide="presentation" class="w-4 h-4 text-[#183A69]"></i></span> <span class="text-xs font-bold text-[#DA823B] uppercase">Zona 1</span>
+        </div>
+        <h3 class="font-bold text-[#183A69] text-lg mb-2">Ruang Kelas Perkuliahan Reguler</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mt-auto">Ruang yang digunakan untuk kegiatan perkuliahan dan diskusi mahasiswa dalam suasana belajar yang nyaman dan kondusif.</p>
+       </div>
+      </div>
+      <div class="card-premium bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col"><img src="./img/ruang-ketua.jpg" alt="Ruang Ketua Lab" class="w-full h-40 img-editable">
+       <div class="p-6 flex-grow flex flex-col">
+        <div class="flex items-center gap-2 mb-3"><span class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center"><i data-lucide="crown" class="w-4 h-4 text-[#183A69]"></i></span> <span class="text-xs font-bold text-[#DA823B] uppercase">Zona 2</span>
+        </div>
+        <h3 class="font-bold text-[#183A69] text-lg mb-2">Ruang Ketua Lab</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mt-auto">Ruang kerja Ketua Laboratorium yang digunakan untuk koordinasi, pengelolaan kegiatan, dan berbagai aktivitas administratif laboratorium.</p>
+       </div>
+      </div>
+      <div class="card-premium bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col"><img src="./img/ruang-diskusi.jpg" alt="Ruang Pengelola &amp; Diskusi" class="w-full h-40 img-editable">
+       <div class="p-6 flex-grow flex flex-col">
+        <div class="flex items-center gap-2 mb-3"><span class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4 text-[#183A69]"></i></span> <span class="text-xs font-bold text-[#DA823B] uppercase">Zona 3</span>
+        </div>
+        <h3 class="font-bold text-[#183A69] text-lg mb-2">Ruang Pengelola &amp; Diskusi</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mt-auto">Area serbaguna bagi pengurus dan aslab untuk berkoordinasi, berdiskusi, serta mendukung berbagai aktivitas operasional laboratorium.</p>
+       </div>
+      </div>
+      <div class="card-premium bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col"><img src="./img/ruang-alat.jpg" alt="Ruang Alat Praktik" class="w-full h-40 img-editable">
+       <div class="p-6 flex-grow flex flex-col">
+        <div class="flex items-center gap-2 mb-3"><span class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center"><i data-lucide="wrench" class="w-4 h-4 text-[#183A69]"></i></span> <span class="text-xs font-bold text-[#DA823B] uppercase">Zona 4</span>
+        </div>
+        <h3 class="font-bold text-[#183A69] text-lg mb-2">Ruang Alat Praktik</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mt-auto">Tempat penyimpanan sekaligus penggunaan berbagai peralatan manajemen dan perkantoran untuk kegiatan praktikum mahasiswa.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- GALERI -->
+   <section id="galeri" class="py-24 bg-white relative">
+    <div class="section-connector"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="text-[#DA823B] font-semibold text-sm uppercase tracking-widest">Dokumentasi</span>
+      <h2 class="font-display text-4xl font-bold text-[#183A69] mt-3">Galeri Aktivitas LPMPD</h2>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+      <div class="relative group overflow-hidden rounded-xl shadow aspect-video bg-gray-100 border border-gray-100"><img src="./img/galeri1.jpg" alt="Kegiatan Academic Writing 1" class="w-full h-full img-editable transition-transform duration-500 group-hover:scale-110">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+        <p class="text-white text-sm font-medium">Suasana Workshop Academic Writing 1</p>
+       </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-xl shadow aspect-video bg-gray-100 border border-gray-100"><img src="./img/galeri2.jpg" alt="Penjurian Lomba Eksis" class="w-full h-full img-editable transition-transform duration-500 group-hover:scale-110">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+        <p class="text-white text-sm font-medium">Suasana Academic Writing 2</p>
+       </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-xl shadow aspect-video bg-gray-100 border border-gray-100"><img src="./img/galeri3.jpg" alt="Praktik Table Manner" class="w-full h-full img-editable transition-transform duration-500 group-hover:scale-110">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+        <p class="text-white text-sm font-medium">Lomba EKSIS (Esai Kreatif Soedirman Inovasi Ekonomi dan Bisnis)</p>
+       </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-xl shadow aspect-video bg-gray-100 border border-gray-100"><img src="./img/galeri4.jpg" alt="Rapat Rutin Aslab" class="w-full h-full img-editable transition-transform duration-500 group-hover:scale-110">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+        <p class="text-white text-sm font-medium">Penjurian Lomba Eksis</p>
+       </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-xl shadow aspect-video bg-gray-100 border border-gray-100"><img src="./img/galeri5.jpg" alt="Pelaksanaan Sertifikasi" class="w-full h-full img-editable transition-transform duration-500 group-hover:scale-110">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+        <p class="text-white text-sm font-medium">Presentasi Finalis Lomba Eksis</p>
+       </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-xl shadow aspect-video bg-gray-100 border border-gray-100"><img src="./img/galeri6.jpg" alt="Kunjungan Studi Banding" class="w-full h-full img-editable transition-transform duration-500 group-hover:scale-110">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+        <p class="text-white text-sm font-medium">Kegiatan Academic Writing</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- FAQ -->
+   <section id="faq" class="py-24 bg-gray-50 relative">
+    <div class="section-connector"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="text-[#DA823B] font-semibold text-sm uppercase tracking-widest">Pusat Informasi</span>
+      <h2 class="font-display text-4xl font-bold text-[#183A69] mt-3">Frequently Asked Questions</h2>
+     </div>
+     <div class="grid md:grid-cols-2 gap-10 items-start"><!-- FAQ Umum -->
+      <div class="space-y-4">
+       <h3 class="text-xl font-bold text-[#183A69] mb-6 flex items-center gap-2"><i data-lucide="info" class="w-5 h-5 text-[#DA823B]"></i>Pertanyaan Seputar LPMPD (Umum)</h3>
+       <details class="group bg-white border border-gray-100 rounded-lg p-5 shadow-sm" open><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Apa itu LPMPD? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">LPMPD (Laboratorium Pengembangan Manajemen dan Perkantoran Digital) adalah laboratorium gabungan di bawah FEB Unsoed yang berfokus pada pengembangan keilmuan, riset, softskill, dan hardskill di bidang manajemen serta administrasi perkantoran digital.</p>
+       </details>
+       <details class="group bg-white border border-gray-100 rounded-lg p-5 shadow-sm"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Di mana lokasi Lab PMPD? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Gedung Laboratorium Terpadu FEB Unsoed Lantai 4, Jl. Profesor DR. HR Boenyamin No.708, Purwokerto Utara.</p>
+       </details>
+       <details class="group bg-white border border-gray-100 rounded-lg p-5 shadow-sm"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Apa saja kegiatan di LPMPD? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Kegiatannya sangat beragam! Mulai dari pelatihan academic writing, kompetisi esai, table manner, hingga sertifikasi. Cek selengkapnya di menu Program Kerja.</p>
+       </details>
+       <details class="group bg-white border border-gray-100 rounded-lg p-5 shadow-sm"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Bagaimana cara mengikuti lomba, workshop, dan pelatihan? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Pantau terus Instagram resmi kami <a href="https://www.instagram.com/lpmpd.feb.unsoed/" target="_blank" rel="noopener noreferrer" class="text-[#DA823B] font-medium">@lpmpd.feb.unsoed</a>. Pendaftaran biasanya dilakukan online melalui link yang disediakan di bio.</p>
+       </details>
+      </div><!-- FAQ Oprec Aslab -->
+      <div id="faq-aslab" class="space-y-4 bg-white p-8 rounded-2xl shadow-lg border border-gray-100 border-t-4 border-t-[#DA823B]">
+       <h3 class="text-xl font-bold text-[#183A69] mb-6 flex items-center gap-2"><i data-lucide="users" class="w-5 h-5 text-[#DA823B]"></i>Pertanyaan Seputar Rekrutmen Aslab (Oprec)</h3>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Apa sih tugas Aslab PMPD? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Tugas utamanya adalah partner dosen! Kita membantu dosen menjalankan proker lab, mendampingi pihak yang meminjam/menggunakan fasilitas lab (sesuai jadwal piket santai), dan merawat fasilitas. Saat jadwal piket, kamu bebas kok sambil nugas di ruang diskusi.</p>
+       </details>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Skill apa yang dibutuhkan untuk daftar? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Cukup menguasai basic Microsoft Office / Google Workspace, dan basic design seperti Canva! Yang penting mau belajar.</p>
+       </details>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Apa bedanya Aslab dan Asprak? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Beda banget! Asisten lab (Aslab) PMPD itu organisasi, karena bersama dosen mengeksekusi proker lab. Sedangakan Asisten praktikum (Asprak) bertugas mendampingi mata kuliah praktikum di lab komputer lantai 2.</p>
+       </details>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Apakah Aslab PMPD nantinya boleh daftar menjadi Asprak maupun sebaliknya, Asprak boleh daftar Aslab PMPD<span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Boleh banget! Selama kamu bisa memanajemen waktu dengan baik dan bertanggung jawab atas tugas di keduanya.</p>
+       </details>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Apa benefit menjadi Aslab PMPD? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Banyak banget! Networking langsung dengan dosen Departemen Manajemen FEB, pengalaman event organizing, sertifikat lab, sertifikat kepanitiaan/sertifikasi, dan sering diajak project pengabdian/penelitian dosen!</p>
+       </details>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Apakah benar LPMPD tidak mengeluarkan biaya sama sekali? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">BENAR! 100% GRATIS. Tidak dipungut biaya apapun sama sekali.</p>
+       </details>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Kalau ada proker atau kegiatan lab, dapat dispen kuliah? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Tidak ada dispen, karena akademik adalah prioritas utama. Sistem kita sangat fleksibel. Kalau kamu ada jadwal kuliah, Aslab lain yang sedang free akan nge-backup tugasmu. Kita saling support!</p>
+       </details>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Jadi Aslab sibuk banget nggak sih? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Sama sekali tidak! LPMPD mengutamakan work-life-study balance. Kita akan belajar bareng yang asik.</p>
+       </details>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Jika sudah ikut/akan ikut Organisasi/Kegiatan lain, apakah boleh? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Sangat Boleh! Rata-rata Aslab PMPD juga aktif di organisasi lain kok. Kunci utamanya bertanggung jawab, komunikasi, dan bisa bagi waktu.</p>
+       </details>
+       <details class="group bg-gray-50 border border-gray-100 rounded-lg p-5"><summary class="flex cursor-pointer items-center justify-between gap-1.5 text-[#183A69] font-semibold text-md"> Bagaimana tahapan seleksi Oprec, apakah ada teks skill? <span class="relative size-5 shrink-0"><i data-lucide="chevron-down" class="transition duration-300 w-5 h-5"></i></span> </summary>
+        <p class="mt-4 leading-relaxed text-gray-700 text-sm">Umumnya seleksi Adminstrasi, tidak ada tes skill, lalu nantikan pengumuman untuk tahapan selanjutnya.</p>
+       </details>
+      </div>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer id="kontak" class="bg-[#183A69] pt-16 pb-8 border-t-4 border-[#DA823B] hero-pattern">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12 text-white">
+      <div class="md:col-span-5">
+       <div class="flex items-center gap-3 mb-5">
+        <div class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden"><img src="./img/logo-lpmpd.png" alt="LPMPD Logo" class="w-full h-full object-contain img-editable">
+        </div>
+        <h3 class="font-display text-2xl font-bold">LPMPD FEB Unsoed</h3>
+       </div>
+       <p class="text-blue-100 text-sm leading-relaxed mb-6 max-w-md">Pusat pengembangan kompetensi mahasiswa di bidang manajemen, administrasi perkantoran digital, dan transformasi digital yang inovatif dan adaptif.</p>
+       <div class="flex space-x-4"><a href="https://www.instagram.com/lpmpd.feb.unsoed/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#DA823B] transition text-white" title="Instagram Resmi"><i data-lucide="instagram" class="w-5 h-5"></i></a> <a href="mailto:lpmpd.feb.unsoed@gmail.com" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#DA823B] transition text-white" title="Kirim Email"><i data-lucide="mail" class="w-5 h-5"></i></a> <a href="https://feb.unsoed.ac.id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#DA823B] transition text-white" title="Website FEB Unsoed"><i data-lucide="globe" class="w-5 h-5"></i></a>
+       </div>
+      </div>
+      <div class="md:col-span-3">
+       <h4 class="font-semibold text-white mb-5 pb-2 border-b border-white/10 inline-block">Tautan Cepat</h4>
+       <ul class="space-y-3">
+        <li><a href="#tentang" class="text-blue-100/80 hover:text-white transition text-sm flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#DA823B]"></i>Profil LPMPD</a></li>
+        <li><a href="#pengurus" class="text-blue-100/80 hover:text-white transition text-sm flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#DA823B]"></i>Struktur Organisasi</a></li>
+        <li><a href="#program" class="text-blue-100/80 hover:text-white transition text-sm flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#DA823B]"></i>Program Kerja</a></li>
+        <li><a href="#aslab" class="text-blue-100/80 hover:text-white transition text-sm flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#DA823B]"></i>Asisten Lab (Oprec)</a></li>
+        <li><a href="#kegiatan-lain" class="text-blue-100/80 hover:text-white transition text-sm flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#DA823B]"></i>Kegiatan Lain</a></li>
+       </ul>
+      </div>
+      <div class="md:col-span-4">
+       <h4 class="font-semibold text-white mb-5 pb-2 border-b border-white/10 inline-block">Hubungi Kami</h4>
+       <ul class="space-y-4">
+        <li class="flex items-start gap-3.5 text-sm text-blue-100/80"><i data-lucide="map-pin" class="w-6 h-6 text-[#DA823B] shrink-0 mt-0.5"></i> <span>Gedung Laboratorium Terpadu FEB Unsoed Lt. 4<br>
+          Jl. Prof. DR. HR Boenyamin No.708, Purwokerto</span></li>
+        <li class="flex items-center gap-3.5 text-sm text-blue-100/80 hover:text-white"><i data-lucide="mail" class="w-5 h-5 text-[#DA823B] shrink-0"></i> <a href="mailto:lpmpd.feb.unsoed@gmail.com" class="transition">lpmpd.feb.unsoed@gmail.com</a></li>
+        <li class="flex items-center gap-3.5 text-sm text-blue-100/80"><i data-lucide="clock" class="w-5 h-5 text-[#DA823B] shrink-0"></i> <span>Senin - Jumat: 08.00 - 16.00 WIB</span></li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-white/10 pt-8 mt-8 text-center">
+      <p class="text-white/50 text-xs tracking-wide">© 2026 Laboratorium Pengembangan Manajemen dan Perkantoran Digital (LPMPD) FEB Unsoed. All rights reserved.</p>
+      <p class="text-white/30 text-[10px] mt-1">Designed by Aslab PMPD.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    const appWrapper = document.querySelector('.app-wrapper');
+
+    appWrapper.addEventListener('scroll', () => {
+      if (appWrapper.scrollTop > 50) {
+        navbar.classList.add('shadow-md');
+        navbar.classList.remove('shadow-sm');
+      } else {
+        navbar.classList.add('shadow-sm');
+        navbar.classList.remove('shadow-md');
+      }
+    });
+
+    // Element SDK
+    const defaultConfig = {
+      site_title: 'LABORATORIUM PENGEMBANGAN MANAJEMEN DAN PERKANTORAN DIGITAL',
+      running_text: '📢 Info Terbaru: Pendaftaran Asisten Laboratorium (Aslab) PMPD 2026/2027 Sedang Dibuka! Klik disini untuk info lebih lanjut 📢',
+      background_color: '#183A69',
+      surface_color: '#F8FAFC',
+      text_color: '#1e293b',
+      primary_action_color: '#DA823B',
+      secondary_action_color: '#2A5C99',
+      font_family: 'Poppins',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const title = document.getElementById('hero-title');
+      if (title) title.textContent = config.site_title || defaultConfig.site_title;
+
+      const runText = document.getElementById('running-text-el');
+      if (runText) runText.textContent = config.running_text || defaultConfig.running_text;
+
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${baseSize}px`;
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => { applyConfig(config); },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['site_title', config.site_title || defaultConfig.site_title],
+        ['running_text', config.running_text || defaultConfig.running_text]
+      ])
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0a12f95dcff713e',t:'MTc4MTE4Njg4Ng=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
